@@ -338,6 +338,16 @@ footer a:hover{color:#fff}
               <option>Ainda estou avaliando</option>
             </select>
           </div>
+          <div class="field">
+            <label for="renda">Renda familiar</label>
+            <select id="renda" name="renda" required>
+              <option value="" disabled selected>Selecione a renda familiar</option>
+              <option>Até R$ 5 mil</option>
+              <option>De R$ 5.000,01 até R$ 9.600</option>
+              <option>De R$ 9.600 até R$ 13.000</option>
+              <option>Acima de R$ 13.000</option>
+            </select>
+          </div>
           <div class="consent">
             <input type="checkbox" id="consent" required />
             <label for="consent">Autorizo o contato via WhatsApp, e-mail ou telefone e o tratamento dos meus dados conforme a <a href="politica-de-privacidade.html" target="_blank">Política de Privacidade</a>.</label>
@@ -632,6 +642,16 @@ footer a:hover{color:#fff}
           <option>Ainda estou avaliando</option>
         </select>
       </div>
+      <div class="field">
+        <label for="m-renda">Renda familiar</label>
+        <select id="m-renda" required>
+          <option value="" disabled selected>Selecione a renda familiar</option>
+          <option>Até R$ 5 mil</option>
+          <option>De R$ 5.000,01 até R$ 9.600</option>
+          <option>De R$ 9.600 até R$ 13.000</option>
+          <option>Acima de R$ 13.000</option>
+        </select>
+      </div>
       <button type="submit" class="btn btn-bronze btn-block">Continuar para o WhatsApp</button>
     </form>
   </div>
@@ -721,6 +741,7 @@ function enviarLead(e){
   var nome=document.getElementById('nome').value.trim();
   var whats=document.getElementById('whats').value.trim();
   var tipo=document.getElementById('tipo').value;
+  var renda=document.getElementById('renda').value;
   var ne=document.getElementById('nome'), fe=document.getElementById('whats');
   var ok=true;
   if(nome.split(/\s+/).filter(Boolean).length<2){ ne.classList.add('invalid'); ok=false; } else { ne.classList.remove('invalid'); }
@@ -728,8 +749,8 @@ function enviarLead(e){
   if(!ok){ (ne.classList.contains('invalid')?ne:fe).focus(); return false; }
   if(window.dataLayer) dataLayer.push({event:'form_submit',form_origin:'hero'});
   var agora=new Date().toLocaleString('pt-BR');
-  postLead({_subject:'Novo lead Erê: '+nome, Nome:nome, WhatsApp:whats, Operadora:operadora(whats)||'não identificada', Interesse:tipo, Empreendimento:EMP, 'Recebido em':agora, Origem:location.href});
-  var msg='Olá! Vi a página do *'+EMP+'* e quero as condições. Meu nome é *'+nome+'*, WhatsApp '+whats+' e tenho interesse em: '+tipo+'.';
+  postLead({_subject:'Novo lead Erê: '+nome, Nome:nome, WhatsApp:whats, Operadora:operadora(whats)||'não identificada', Renda:renda, Interesse:tipo, Empreendimento:EMP, 'Recebido em':agora, Origem:location.href});
+  var msg='Olá! Vi a página do *'+EMP+'* e quero as condições. Meu nome é *'+nome+'*, WhatsApp '+whats+', minha renda é '+renda+' e tenho interesse em: '+tipo+'.';
   irObrigado('Formulário Hero',nome,msg);
   return false;
 }
@@ -764,6 +785,7 @@ document.getElementById('wppForm').addEventListener('submit',function(e){
   var nome=document.getElementById('m-nome').value.trim();
   var whats=document.getElementById('m-whats').value.trim();
   var tipo=document.getElementById('m-tipo').value;
+  var renda=document.getElementById('m-renda').value;
   var ne=document.getElementById('m-nome'), we=document.getElementById('m-whats');
   var ok=true;
   if(nome.split(/\s+/).filter(Boolean).length<2){ ne.classList.add('invalid'); ok=false; } else { ne.classList.remove('invalid'); }
@@ -773,8 +795,8 @@ document.getElementById('wppForm').addEventListener('submit',function(e){
   if(window.gtag) gtag('event','contact_whatsapp',{origem:WPP_ORIGEM});
   if(window.dataLayer) dataLayer.push({event:'contact_whatsapp',origem:WPP_ORIGEM});
   var agora=new Date().toLocaleString('pt-BR');
-  postLead({_subject:'Novo lead Erê: '+nome, Nome:nome, WhatsApp:whats, Operadora:operadora(whats)||'não identificada', Interesse:(tipo||WPP_ORIGEM), Empreendimento:EMP, 'Recebido em':agora, Origem:location.href});
-  var msg='Olá! Vi a página do *'+EMP+'* e quero as condições. Meu nome é *'+nome+'*, WhatsApp '+whats+(tipo?(' e interesse em '+tipo):'')+'. (Origem: '+WPP_ORIGEM+')';
+  postLead({_subject:'Novo lead Erê: '+nome, Nome:nome, WhatsApp:whats, Operadora:operadora(whats)||'não identificada', Renda:renda, Interesse:(tipo||WPP_ORIGEM), Empreendimento:EMP, 'Recebido em':agora, Origem:location.href});
+  var msg='Olá! Vi a página do *'+EMP+'* e quero as condições. Meu nome é *'+nome+'*, WhatsApp '+whats+', renda '+renda+(tipo?(' e interesse em '+tipo):'')+'. (Origem: '+WPP_ORIGEM+')';
   closeWppModal();
   irObrigado(WPP_ORIGEM,nome,msg);
 });
